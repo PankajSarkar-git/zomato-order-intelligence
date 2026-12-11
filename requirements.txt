@@ -3,3 +3,8 @@ pandas
 tabulate
 scikit-learn
 scipy
+imbalanced-learn
+xgboost
+shap
+torch
+joblib
