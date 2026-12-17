@@ -1,0 +1,62 @@
+[
+    {
+        "question": "What happens if my order is cancelled before acceptance?",
+        "answer": "According to support policy ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+        "scores": {
+            "relevance": {
+                "score": 1,
+                "raw_response": "1"
+            },
+            "correctness": {
+                "score": 1,
+                "raw_response": "1"
+            },
+            "grounding": {
+                "score": 1,
+                "raw_response": "1"
+            }
+        },
+        "average_score": 1.0,
+        "evaluation_status": "completed"
+    },
+    {
+        "question": "My UPI payment was deducted but my order was not placed.",
+        "answer": "According to support policy ZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+        "scores": {
+            "relevance": {
+                "score": 1,
+                "raw_response": "1"
+            },
+            "correctness": {
+                "score": 1,
+                "raw_response": "1"
+            },
+            "grounding": {
+                "score": 1,
+                "raw_response": "1"
+            }
+        },
+        "average_score": 1.0,
+        "evaluation_status": "completed"
+    },
+    {
+        "question": "Can I use two promo codes in one order?",
+        "answer": "You can use two promo codes together on one order.",
+        "scores": {
+            "relevance": {
+                "score": 1,
+                "raw_response": "1"
+            },
+            "correctness": {
+                "score": 1,
+                "raw_response": "1"
+            },
+            "grounding": {
+                "score": 1,
+                "raw_response": "1"
+            }
+        },
+        "average_score": 1.0,
+        "evaluation_status": "completed"
+    }
+]

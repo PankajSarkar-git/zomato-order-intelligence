@@ -8,3 +8,9 @@ xgboost
 shap
 torch
 joblib
+sentence-transformers
+chromadb
+rank-bm25
+transformers
+fastapi
+uvicorn

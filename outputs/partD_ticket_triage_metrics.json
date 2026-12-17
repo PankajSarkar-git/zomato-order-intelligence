@@ -1,0 +1,117 @@
+{
+    "total_tickets": 600,
+    "training_tickets": 450,
+    "testing_tickets": 150,
+    "accuracy": 1.0,
+    "invalid_predictions": 0,
+    "invalid_rate": 0.0,
+    "labels": [
+        "account",
+        "delivery_delay",
+        "food_quality",
+        "payment_failure",
+        "refund",
+        "wrong_item"
+    ],
+    "classification_report": {
+        "account": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 24.0
+        },
+        "delivery_delay": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 24.0
+        },
+        "food_quality": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 24.0
+        },
+        "payment_failure": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 26.0
+        },
+        "refund": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25.0
+        },
+        "wrong_item": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 27.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 150.0
+        },
+        "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 150.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            24,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            24,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            26,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            25,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            0,
+            27
+        ]
+    ]
+}

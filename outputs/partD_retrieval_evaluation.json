@@ -1,0 +1,25 @@
+{
+  "total_questions": 16,
+  "hit_at_3": 0.875,
+  "mrr": 0.84375,
+  "failures": [
+    {
+      "question": "I never received the paneer roll I paid for, can I get compensated?",
+      "expected_doc_id": "ZPOL-RF-01",
+      "retrieved_doc_ids": [
+        "ZPOL-RF-02",
+        "ZPOL-RP-09",
+        "ZPOL-RF-03"
+      ]
+    },
+    {
+      "question": "The delivery partner is not picking up calls",
+      "expected_doc_id": "ZPOL-DL-02",
+      "retrieved_doc_ids": [
+        "ZPOL-PY-02",
+        "ZPOL-SF-02",
+        "ZPOL-SF-01"
+      ]
+    }
+  ]
+}

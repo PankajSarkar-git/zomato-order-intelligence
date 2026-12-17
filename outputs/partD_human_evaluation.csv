@@ -1,0 +1,5 @@
+
+question,policy,assistant_answer,human_relevance,human_correctness,human_grounding,human_notes
+"What happens if my order is cancelled before acceptance?","Full refund to original payment method within 5 to 7 working days.","Full refund to original payment method within 5 to 7 working days.",5,5,5,"Correct answer supported by policy"
+"My UPI payment was deducted but my order was not placed.","Automatic reversal within 3 working days.","Automatic reversal within 3 working days.",5,5,5,"Correct answer supported by policy"
+"Can I use two promo codes in one order?","Only one promo code is allowed per order.","You can use two promo codes together on one order.",5,1,1,"Contradicts policy: only one promo code is allowed"

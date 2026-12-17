@@ -1,0 +1,4 @@
+criterion,human_average,llm_judge_average,exact_agreement_rate,evaluated_cases
+relevance,5.0,1.0,0.0,3
+correctness,3.67,1.0,0.3333,3
+grounding,3.67,1.0,0.3333,3
