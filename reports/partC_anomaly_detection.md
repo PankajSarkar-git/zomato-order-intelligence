@@ -1,0 +1,3 @@
+## Anomaly Detection: Findings and Limitations
+
+Z-score is the preferred method for this dataset because it identifies all 120 known anomalies with 1.00 precision, recall, and F1. Isolation Forest at 0.01 performs closely, while 0.005 misses half the anomalies and 0.02 produces many false positives. The order-value distribution is strongly right-skewed (skewness 10.4566), so Z-score may fail when extreme values distort the mean and standard deviation. Multiple extreme observations can also mask one another by inflating the standard deviation. However, the current evaluation shows no such failure against the available anomaly labels. These results should be revalidated on future data before deployment.
