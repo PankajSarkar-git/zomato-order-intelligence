@@ -1,0 +1,16 @@
+{
+    "evaluation": "Cancellation model fairness by city",
+    "dataset": "data/test.csv",
+    "group_column": "city",
+    "decision_threshold": 0.1,
+    "cities_evaluated": 5,
+    "total_samples": 2392,
+    "fairness_gaps_max_minus_min": {
+        "actual_cancellation_rate": 0.0315,
+        "predicted_cancellation_rate": 0.0908,
+        "precision": 0.1076,
+        "recall_tpr": 0.3605,
+        "false_positive_rate": 0.0918
+    },
+    "interpretation": "Group-level diagnostic metrics. Differences indicate potential disparities and require further investigation. They do not establish discrimination or causation."
+}

@@ -1,0 +1,13 @@
+{
+    "reference_dataset": "data/train.csv",
+    "current_dataset": "data/test.csv",
+    "comparison_note": "Test data is used as a proxy for incoming data. This is an offline drift check, not live production monitoring.",
+    "features_checked": 7,
+    "stable_features": 7,
+    "warning_features": 0,
+    "critical_drift_features": 0,
+    "thresholds": {
+        "warning": 0.1,
+        "critical": 0.2
+    }
+}

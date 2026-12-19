@@ -1,0 +1,8 @@
+feature,feature_type,psi,status
+city,categorical,0.002264,stable
+items,numeric,0.000744,stable
+order_value_inr,numeric,0.001676,stable
+distance_km,numeric,0.003085,stable
+weather,categorical,0.000682,stable
+payment_mode,categorical,0.001161,stable
+promo_used,numeric,0.0,stable

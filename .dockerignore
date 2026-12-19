@@ -1,0 +1,23 @@
+
+.venv/
+.venv312/
+venv/
+__pycache__/
+*.pyc
+.git/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+logs/
+outputs/chroma_support_index/
+.env
+.env.*
+# Local runtime files
+logs/
+outputs/chroma_support_index/
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+.venv312/

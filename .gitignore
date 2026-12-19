@@ -19,3 +19,8 @@ __pycache__/
 
 # OS files
 .DS_Store
+
+
+# Local runtime files
+logs/
+outputs/chroma_support_index/
