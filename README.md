@@ -1,86 +1,205 @@
 # Zomato Order Intelligence Platform
 
-An end-to-end data science and machine learning project focused on food delivery intelligence. The platform aims to analyze delivery performance, predict estimated delivery time (ETA), identify cancellation risks, detect unusual orders, understand customer behavior, and develop an intelligent customer support assistant.
+An end-to-end data science and machine learning project focused on food delivery intelligence. This platform analyzes delivery performance, predicts estimated delivery time (ETA), identifies cancellation risks, segments customers, detects anomalies, recommends restaurants, and provides a knowledge-base-driven customer support assistant.
 
 ## Project Overview
 
-This project uses a synthetic Zomato-style dataset to build a data-driven food delivery intelligence platform.
+This project uses a synthetic Zomato-style dataset to build a complete food delivery intelligence platform.
 
 ### Key Objectives
 
-- Analyze food delivery order patterns and business performance.
-- Predict estimated delivery time (ETA).
-- Identify orders with a high risk of cancellation.
+- Build a reliable data cleaning and statistical analysis pipeline.
+- Predict estimated delivery time using regression models.
+- Identify cancellation risks using machine learning and a neural network challenger.
+- Segment customers based on their ordering behavior.
 - Detect unusual order patterns and anomalies.
-- Understand customer behavior and restaurant performance.
-- Develop an intelligent support assistant using a knowledge base.
-- Build responsible, reproducible machine learning workflows.
+- Build a restaurant recommendation system.
+- Develop a customer support assistant using hybrid information retrieval and guardrails.
+- Deploy prediction services through FastAPI and Docker.
+- Evaluate data drift and city-level fairness metrics.
 
 ## Technology Stack
 
-- Python 3.11 / 3.12
+**Programming Language**
+
+- Python 3.12
+
+**Data Analysis and Machine Learning**
+
 - NumPy
 - Pandas
 - SciPy
 - Scikit-learn
-- Tabulate
-- Git and GitHub
+- XGBoost
+- SHAP
+- PyTorch
+- Joblib
+
+**LLM and Retrieval**
+
+- Sentence Transformers
+- ChromaDB
+- BM25
+- Reciprocal Rank Fusion (RRF)
+- Cross-Encoder Reranking
+- Hugging Face Transformers
+
+**Backend and Deployment**
+
+- FastAPI
+- Uvicorn
+- Pydantic
+- Docker
+
+**Development Tools**
+
+- Git
+- GitHub
+- VS Code
+- Linux Terminal
 
 ## Repository Structure
 
-```text
+## Project Structure
 
+```text
 zomato-order-intelligence/
+│
+├── app/
+│   ├── main.py
+│   ├── monitoring.py
+│   ├── support_assistant.py
+│   ├── answer_generator.py
+│   ├── llm_judge.py
+│   └── test_answer_generator.py
 │
 ├── data/
 │   ├── generate_data.py
 │   ├── orders.csv
-│   ├── restaurants.csv
 │   ├── customers.csv
-│   ├── anomaly_truth.csv
+│   ├── restaurants.csv
 │   ├── interactions.csv
 │   ├── tickets.csv
 │   ├── help_center.json
-│   ├── golden_set.json
-│   ├── train.csv
-│   ├── test.csv
-│   ├── train_imputed.csv
-│   ├── test_imputed.csv
-│   └── train_merged.csv
+│   └── golden_set.json
 │
-├── src/
-│   ├── __init__.py
-│   ├── cleaning.py
-│   ├── data/
-│   │   └── __init__.py
-│   ├── evaluation/
-│   │   └── __init__.py
-│   ├── features/
-│   │   └── __init__.py
-│   ├── models/
-│   │   └── __init__.py
-│   └── utils/
-│       └── __init__.py
+├── guardrails/
+│   ├── input_guardrails.py
+│   └── output_guardrails.py
 │
-├── scripts/
-│   ├── partA_train_test_split.py
-│   ├── partA_data_merging.py
-│   ├── partA_pandas_aggregation.py
-│   ├── partA_numpy_verification.py
-│   ├── partA_eda.py
-│   ├── partA_data_quality.py
-│   └── partA_hypothesis_testing.py
+├── models/
+│   ├── eta_pipeline.joblib
+│   ├── cancel_pipeline.joblib
+│   ├── cancel_mlp.pt
+│   └── cancel_threshold.json
 │
 ├── outputs/
-├── reports/
+│   └── Generated evaluation results
 │
+├── reports/
+│   └── Part A, B, C, D and E reports
+│
+├── scripts/
+│   ├── Part A — Data Foundation
+│   ├── Part B — Predictive Modelling
+│   ├── Part C — Segmentation and Recommendation
+│   ├── Part D — Support Assistant
+│   └── Part E — Monitoring and Fairness
+│
+├── src/
+│   └── cleaning.py
+│
+├── Dockerfile
 ├── .dockerignore
 ├── .gitignore
-├── Dockerfile
 ├── requirements.txt
+├── requirements-api.txt
 └── README.md
-
 ```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/PankajSarkar-git/zomato-order-intelligence.git
+cd zomato-order-intelligence
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Generate the Dataset (Optional)
+
+The synthetic dataset is already included in the repository. Run this command only if you want to regenerate it:
+
+```bash
+python data/generate_data.py
+```
+
+**Note:** Regenerating the dataset may overwrite the existing generated CSV and JSON files.
+
+## Running the API Locally
+
+Start the FastAPI application:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Open the following URLs:
+
+- API: `http://localhost:8000`
+- Swagger API Documentation: `http://localhost:8000/docs`
+- Health Check: `http://localhost:8000/health`
+
+## Running with Docker
+
+Build the Docker image:
+
+```bash
+docker build -t zomato-order-intelligence-api .
+```
+
+Start the container:
+
+```bash
+docker run -d -p 8000:8000 --name zomato-api zomato-order-intelligence-api
+```
+
+Check container logs:
+
+```bash
+docker logs zomato-api
+```
+
+Stop the container:
+
+```bash
+docker stop zomato-api
+```
+
+## Project Parts and Marks
+
+| Part      | Description                                        |   Marks |
+| --------- | -------------------------------------------------- | ------: |
+| A         | Data Foundation and Statistical Audit              |      10 |
+| B         | Predictive Modelling                               |      42 |
+| C         | Segmentation, Anomaly Detection and Recommendation |      12 |
+| D         | Customer Support Assistant                         |      20 |
+| E         | Serving, MLOps and Responsible AI                  |      16 |
+| **Total** |                                                    | **100** |
 
 ## Dataset Description
 
@@ -126,7 +245,7 @@ All source datasets are synthetically generated using `data/generate_data.py` wi
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/PankajSarkar-git/zomato-order-intelligence.git
 cd zomato-order-intelligence
 ```
 
@@ -354,17 +473,280 @@ The project uses fixed random seeds wherever required.
 
 Scripts should be executed from the repository root using Python module execution (`python -m scripts.<module_name>`).
 
+## Part B — Predictive Modelling
+
+**Status: Completed**
+
+Part B implements three predictive models using the Part A training and testing datasets.
+
+### 1. ETA Regression
+
+- Developed a delivery-time regression pipeline.
+- Evaluated models using cross-validation.
+- Selected Ridge Regression based on cross-validation MAE.
+
+**Test Results:**
+
+| Metric   |         Result |
+| -------- | -------------: |
+| MAE      | 4.6516 minutes |
+| RMSE     | 6.1183 minutes |
+| R² Score |         0.8279 |
+
+### 2. Cancellation Risk Classification
+
+- Built a Logistic Regression classifier.
+- Addressed class imbalance.
+- Evaluated Precision, Recall, F1-score, ROC-AUC and PR-AUC.
+- Used a business-oriented classification threshold of 0.10 in the deployed API.
+
+**Test Results:**
+
+| Metric          | Result |
+| --------------- | -----: |
+| PR-AUC          | 0.2435 |
+| ROC-AUC         | 0.7602 |
+| Accuracy at 0.5 | 0.9360 |
+
+### 3. Neural Network Challenger
+
+- Implemented a PyTorch neural network.
+- Used Batch Normalization, ReLU and weighted Binary Cross-Entropy.
+- Applied early stopping using validation PR-AUC.
+- Compared the neural network against Logistic Regression.
+
+The neural network achieved higher recall and F1-score at the evaluated threshold, while Logistic Regression achieved higher PR-AUC.
+
+### Part B Files
+
+- `scripts/partB_eta_regression.py`
+- `scripts/partB_cancellation_classification.py`
+- `scripts/partB_neural_network.py`
+- `models/eta_pipeline.joblib`
+- `models/cancel_pipeline.joblib`
+- `models/cancel_mlp.pt`
+- `reports/partB_eta_regression.md`
+- `reports/partB_cancel_risk.md`
+- `reports/partB_neural_network.md`
+
+## Part C — Segmentation, Anomaly Detection and Recommendation
+
+**Status: Completed**
+
+### 1. Customer Segmentation
+
+- Applied K-Means clustering.
+- Evaluated clusters using WCSS and Dunn Index.
+- Selected K=3 customer segments.
+- Used PCA for dimensionality reduction and cluster analysis.
+
+**Identified Segments:**
+
+| Segment | Customer Type            | Count |
+| ------- | ------------------------ | ----: |
+| 0       | Premium Night Owls       |   338 |
+| 1       | Occasional Budget Diners |   842 |
+| 2       | Frequent Deal Seekers    |   620 |
+
+### 2. Anomaly Detection
+
+Implemented and compared three anomaly detection approaches:
+
+- Z-score
+- IQR
+- Isolation Forest
+
+**Evaluation Results:**
+
+| Method                  | Precision | Recall |     F1 |
+| ----------------------- | --------: | -----: | -----: |
+| Z-score                 |    1.0000 | 1.0000 | 1.0000 |
+| IQR                     |    0.7692 | 1.0000 | 0.8696 |
+| Isolation Forest (0.01) |    0.9750 | 0.9750 | 0.9750 |
+
+The evaluation uses the injected anomaly labels in the synthetic dataset.
+
+### 3. Restaurant Recommendation
+
+- Implemented user-mean-centered item-based collaborative filtering.
+- Used cosine similarity between restaurants.
+- Generated top-5 restaurant recommendations.
+- Evaluated recommendations using RMSE.
+
+| Model                              |   RMSE |
+| ---------------------------------- | -----: |
+| Global Mean Baseline               | 1.1751 |
+| Item-Based Collaborative Filtering | 1.0055 |
+
+The collaborative filtering model improved RMSE by approximately 14.44% over the baseline.
+
+### Part C Files
+
+- `scripts/partC_customer_profiles.py`
+- `scripts/partC_customer_segmentation.py`
+- `scripts/partC_anomaly_detection.py`
+- `scripts/partC_recommendation.py`
+- `reports/partC_customer_segmentation.md`
+- `reports/partC_anomaly_detection.md`
+- `reports/partC_recommendation.md`
+
+## Part D — LLM-Based Customer Support Assistant
+
+**Status: Completed**
+
+Developed a customer support assistant using a hybrid Retrieval-Augmented Generation (RAG) pipeline.
+
+### 1. Ticket Classification
+
+- Built a TF-IDF and Logistic Regression ticket classification model.
+- Classified tickets into six support categories.
+- Evaluated using accuracy, precision, recall, F1-score and confusion matrix.
+
+**Test Results:**
+
+| Metric       | Result |
+| ------------ | -----: |
+| Test Tickets |    150 |
+| Accuracy     |   100% |
+| Invalid Rate |     0% |
+
+The evaluation uses synthetic tickets, so these results should not be interpreted as real-world production performance.
+
+### 2. Hybrid Retrieval System
+
+Implemented a hybrid retrieval pipeline using:
+
+- Dense embeddings with Sentence Transformers.
+- BM25 keyword retrieval.
+- Reciprocal Rank Fusion (RRF).
+- Cross-encoder reranking.
+- ChromaDB persistent vector storage.
+
+**Retrieval Evaluation:**
+
+| Metric                     | Result |
+| -------------------------- | -----: |
+| Hit@3                      | 0.8750 |
+| Mean Reciprocal Rank (MRR) | 0.8438 |
+| Knowledge Base Documents   |     18 |
+
+### 3. Grounded Answer Generation and Guardrails
+
+- Generated policy-grounded responses using retrieved support documents.
+- Added relevance checks and a fixed refusal response when evidence is insufficient.
+- Implemented input and output guardrails.
+- Tested prompt injection, harmful requests and unsupported responses.
+
+**Implementation Note:** Answer generation currently uses a template-based approach rather than a fully generative LLM.
+
+### 4. LLM Judge and Human Evaluation
+
+- Implemented a local FLAN-T5-based evaluation component.
+- Compared automated judge scores with human evaluations.
+- Documented limitations in judge reliability and agreement.
+
+### Part D Files
+
+- `app/support_assistant.py`
+- `app/answer_generator.py`
+- `app/llm_judge.py`
+- `guardrails/input_guardrails.py`
+- `guardrails/output_guardrails.py`
+- `scripts/partD_build_index.py`
+- `scripts/partD_hybrid_retrieval.py`
+- `scripts/partD_ticket_triage.py`
+- `reports/partD_final_report.md`
+- `reports/partD_retrieval_evaluation.md`
+- `reports/partD_ticket_triage.md`
+- `reports/partD_grounded_answers.md`
+- `reports/partD_guardrails.md`
+- `reports/partD_human_judge_comparison.md`
+
+## Part E — Deployment, Monitoring and Fairness
+
+**Status: Completed**
+
+### 1. FastAPI Deployment
+
+Developed a REST API using FastAPI to serve trained machine learning models.
+
+**Available Endpoints:**
+
+| Method | Endpoint                | Purpose                       |
+| ------ | ----------------------- | ----------------------------- |
+| GET    | `/`                     | API information               |
+| GET    | `/health`               | Health check                  |
+| GET    | `/models/status`        | Model loading status          |
+| POST   | `/predict/eta`          | Delivery time prediction      |
+| POST   | `/predict/cancellation` | Cancellation risk prediction  |
+| GET    | `/monitoring/summary`   | Prediction monitoring summary |
+
+- Integrated trained ETA and cancellation models.
+- Added Pydantic request validation.
+- Implemented prediction logging.
+- Configured the cancellation threshold to 0.10.
+
+### 2. Docker Deployment
+
+- Created a Dockerfile for containerized deployment.
+- Added `.dockerignore` to exclude unnecessary files.
+- Built and successfully ran the API inside a Docker container.
+- Verified model loading and API startup through Docker logs.
+
+**Run with Docker:**
+
+```bash
+docker build -t zomato-order-intelligence-api .
+docker run -d -p 8000:8000 --name zomato-api zomato-order-intelligence-api
+```
+
+API documentation:
+
+`http://localhost:8000/docs`
+
+### 3. Data Drift Monitoring
+
+- Implemented Population Stability Index (PSI).
+- Compared training data against test data as an offline reference.
+- Evaluated seven input features.
+- Applied warning and critical drift thresholds.
+
+**Result:** All seven evaluated features were classified as stable in this offline comparison.
+
+### 4. Fairness Evaluation
+
+- Evaluated cancellation predictions across five cities.
+- Compared actual cancellation rates, precision, recall and false positive rates.
+- Identified differences in model performance between cities.
+- Documented potential disparities and limitations.
+
+This is a group-level diagnostic evaluation, not proof of discrimination or a live production fairness assessment.
+
+### Part E Files
+
+- `app/main.py`
+- `app/monitoring.py`
+- `scripts/partE_drift_detection.py`
+- `scripts/partE_fairness_evaluation.py`
+- `Dockerfile`
+- `.dockerignore`
+- `requirements-api.txt`
+- `reports/partE_drift_detection.md`
+- `reports/partE_fairness_evaluation.md`
+
 ## Project Status
 
-The project is being developed in multiple parts. Part A — Data Foundation and Statistical Audit — is completed.
+All five parts of the Zomato Order Intelligence Platform have been implemented.
 
-Further work will include:
+| Part      | Description                                                    |   Marks |
+| --------- | -------------------------------------------------------------- | ------: |
+| A         | Data Foundation and Statistical Audit                          |      10 |
+| B         | ETA Regression, Cancellation Classification and Neural Network |      42 |
+| C         | Customer Segmentation, Anomaly Detection and Recommendation    |      12 |
+| D         | Support Assistant, Hybrid Retrieval and Guardrails             |      20 |
+| E         | FastAPI, Docker, Monitoring, Drift and Fairness                |      16 |
+| **Total** |                                                                | **100** |
 
-- ETA regression modeling.
-- Cancellation-risk classification.
-- Neural network challenger model.
-- Customer segmentation.
-- Anomaly detection.
-- Recommendation system.
-- LLM-powered customer support assistant.
-- FastAPI deployment, Docker, monitoring, drift detection, and fairness evaluation.
+Implementation, evaluation reports, generated datasets, saved models and deployment files are included in this repository.
+
+Final documentation review and submission verification are in progress.
