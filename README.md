@@ -194,6 +194,10 @@ Stop the container:
 docker stop zomato-api
 ```
 
+## Project Maintenance
+
+The repository is maintained with a focus on reproducibility, clear documentation and modular code organization.
+
 ## Project Parts and Marks
 
 | Part      | Description                                        |   Marks |
