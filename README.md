@@ -62,6 +62,8 @@ This project uses a synthetic Zomato-style dataset to build a complete food deli
 
 ## Project Structure
 
+This project was developed as part of a hands-on Machine Learning Capstone Project.
+
 ```text
 zomato-order-intelligence/
 │
