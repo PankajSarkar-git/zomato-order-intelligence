@@ -2,6 +2,10 @@
 
 An end-to-end data science and machine learning project focused on food delivery intelligence. This platform analyzes delivery performance, predicts estimated delivery time (ETA), identifies cancellation risks, segments customers, detects anomalies, recommends restaurants, and provides a knowledge-base-driven customer support assistant.
 
+## Acknowledgements
+
+This project uses publicly available open-source Python libraries and tools for data science, machine learning and deployment.
+
 ## Project Overview
 
 This project uses a synthetic Zomato-style dataset to build a complete food delivery intelligence platform.
@@ -57,8 +61,6 @@ This project uses a synthetic Zomato-style dataset to build a complete food deli
 - GitHub
 - VS Code
 - Linux Terminal
-
-## Repository Structure
 
 ## Project Structure
 
